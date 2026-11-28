@@ -1,0 +1,109 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import {
+  Monitor, Laptop, Printer, Network, Camera, Wrench, ShieldCheck,
+  MapPin, Phone, Clock, MessageCircle, ArrowUpRight, CheckCircle2,
+  Menu, Mail, Navigation
+} from 'lucide-react';
+import './styles.css';
+
+const PHONE = '094418 66777';
+const TEL = '+919441866777';
+const WHATSAPP = 'https://wa.me/919441866777';
+const ADDRESS = 'NH 16 Road, Near SBH Bank, Ravulapalem, Andhra Pradesh 533238';
+
+const services = [
+  { icon: Laptop, title: 'Laptops & Desktops', desc: 'Computer sales, upgrades, troubleshooting and dependable repair support.' },
+  { icon: Printer, title: 'Printers & Toners', desc: 'Printer sales and service, toner supplies and printing solutions.' },
+  { icon: Network, title: 'Networking', desc: 'Network setup, connectivity support and office networking solutions.' },
+  { icon: Camera, title: 'CCTV Cameras', desc: 'Security camera supply, installation and service for homes and businesses.' },
+  { icon: Monitor, title: 'Computer Accessories', desc: 'Useful accessories and essentials for your computer setup.' },
+  { icon: Wrench, title: 'Software & Service', desc: 'Software support, maintenance and computer service assistance.' },
+];
+
+const hours = [
+  ['Monday', '9:30 AM – 9:00 PM'],
+  ['Tuesday', '9:30 AM – 9:00 PM'],
+  ['Wednesday', '9:30 AM – 9:00 PM'],
+  ['Thursday', '9:30 AM – 9:00 PM'],
+  ['Friday', '9:30 AM – 9:00 PM'],
+  ['Saturday', '9:30 AM – 9:00 PM'],
+  ['Sunday', '9:00 AM – 5:00 PM'],
+];
+
+function App() {
+  return (
+    <div>
+      <header className="topbar">
+        <a className="brand" href="#home" aria-label="Sai Sri Computers home">
+          <span className="brand-mark"><Monitor size={23} /></span>
+          <span>SAI SRI <b>COMPUTERS</b></span>
+        </a>
+        <nav>
+          <a href="#about">About</a><a href="#services">Services</a><a href="#hours">Hours</a><a href="#contact">Contact</a>
+        </nav>
+        <a className="nav-call" href={`tel:${TEL}`}><Phone size={16}/> Call now</a>
+      </header>
+
+      <main>
+        <section className="hero" id="home">
+          <div className="hero-glow glow-one"></div><div className="hero-glow glow-two"></div>
+          <div className="hero-content">
+            <div className="eyebrow"><span className="live-dot"></span> YOUR LOCAL COMPUTER & SECURITY SOLUTIONS</div>
+            <h1>Technology made<br/><span>simple & reliable.</span></h1>
+            <p className="hero-copy">From computers and printers to networking and CCTV cameras, get sales and service support you can count on in Ravulapalem.</p>
+            <div className="hero-actions">
+              <a className="btn btn-primary" href={WHATSAPP} target="_blank" rel="noreferrer"><MessageCircle size={18}/> Chat on WhatsApp</a>
+              <a className="btn btn-outline" href={`tel:${TEL}`}><Phone size={18}/> {PHONE}</a>
+            </div>
+            <div className="hero-note"><ShieldCheck size={17}/> Serving customers since 17 September 2010</div>
+          </div>
+          <div className="hero-art" aria-label="Computer and technology illustration">
+            <div className="orbit orbit-a"></div><div className="orbit orbit-b"></div>
+            <div className="device-card main-device"><div className="screen-top"><i></i><i></i><i></i></div><div className="screen-content"><div className="screen-logo"><Monitor size={54}/></div><strong>SAI SRI</strong><span>COMPUTERS</span><div className="screen-line"></div></div><div className="monitor-stand"></div></div>
+            <div className="float-icon float-laptop"><Laptop size={27}/></div>
+            <div className="float-icon float-camera"><Camera size={27}/></div>
+            <div className="float-icon float-printer"><Printer size={27}/></div>
+            <div className="art-caption">SALES <b>•</b> SERVICE <b>•</b> SUPPORT</div>
+          </div>
+        </section>
+
+        <section className="trust-strip">
+          <div><strong>Since 2010</strong><span>Local experience</span></div>
+          <div><strong>Sales & Service</strong><span>Complete support</span></div>
+          <div><strong>Multiple Solutions</strong><span>One trusted destination</span></div>
+        </section>
+
+        <section className="section about-section" id="about">
+          <div className="section-kicker">ABOUT OUR BUSINESS</div>
+          <div className="about-grid">
+            <div><h2>Your neighbourhood<br/><span>technology partner.</span></h2></div>
+            <div className="about-text"><p>SAI SRI COMPUTERS is a computer accessories and service business located on NH 16 Road, near SBH Bank, Ravulapalem. Since opening on 17 September 2010, we have been helping customers with computer products, repairs and technology solutions.</p><p>Whether you need a laptop, desktop, printer, toner, networking support, CCTV camera installation or software assistance, we're here to help.</p></div>
+          </div>
+        </section>
+
+        <section className="section services-section" id="services">
+          <div className="section-kicker">WHAT WE DO</div>
+          <div className="section-heading"><h2>Solutions for work,<br/><span>home & business.</span></h2><p>Sales and service available across a range of computer and security needs.</p></div>
+          <div className="service-grid">{services.map(({icon: Icon, title, desc}) => <article className="service-card" key={title}><div className="service-icon"><Icon size={25}/></div><h3>{title}</h3><p>{desc}</p><a href={WHATSAPP} target="_blank" rel="noreferrer">Enquire now <ArrowUpRight size={15}/></a></article>)}</div>
+        </section>
+
+        <section className="section hours-section" id="hours">
+          <div className="hours-card">
+            <div className="hours-intro"><div className="section-kicker">VISIT OUR SHOP</div><h2>We're here<br/><span>to help.</span></h2><p>Drop in during our business hours. For assistance, call or message us before your visit.</p><div className="address-line"><MapPin size={19}/><span>{ADDRESS}</span></div><a className="text-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`} target="_blank" rel="noreferrer">Get directions <ArrowUpRight size={16}/></a></div>
+            <div className="hours-list"><div className="hours-title"><Clock size={20}/> <strong>Opening hours</strong></div>{hours.map(([day, time], i) => <div className="hour-row" key={day}><span>{day}</span><strong>{time}</strong></div>)}<div className="hours-foot"><CheckCircle2 size={16}/> Hours may vary on public holidays.</div></div>
+          </div>
+        </section>
+
+        <section className="contact-section" id="contact">
+          <div className="contact-inner"><div><div className="section-kicker">LET'S CONNECT</div><h2>Need help with<br/>your technology?</h2><p>Talk to SAI SRI COMPUTERS for product enquiries, repairs and installation support.</p></div><div className="contact-actions"><a className="btn btn-white" href={`tel:${TEL}`}><Phone size={18}/> Call {PHONE}</a><a className="btn btn-whatsapp" href={WHATSAPP} target="_blank" rel="noreferrer"><MessageCircle size={18}/> WhatsApp us</a></div></div>
+        </section>
+      </main>
+
+      <footer id="more"><div className="footer-main"><a className="brand footer-brand" href="#home"><span className="brand-mark"><Monitor size={22}/></span><span>SAI SRI <b>COMPUTERS</b></span></a><p>Computers • Printers • Networking • CCTV<br/>Sales & Service Available</p><div className="footer-contact"><span><MapPin size={15}/> Ravulapalem, Andhra Pradesh</span><a href={`tel:${TEL}`}><Phone size={15}/> {PHONE}</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} SAI SRI COMPUTERS. All rights reserved.</span><span>Serving Ravulapalem since 2010</span></div></footer>
+      <a className="whatsapp-float" href={WHATSAPP} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><MessageCircle size={25}/></a>
+    </div>
+  );
+}
+
+createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);
