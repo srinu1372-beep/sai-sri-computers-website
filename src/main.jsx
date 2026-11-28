@@ -3,15 +3,17 @@ import { createRoot } from 'react-dom/client';
 import {
   Monitor, Laptop, Printer, Network, Camera, Wrench, ShieldCheck,
   MapPin, Phone, Clock, MessageCircle, ArrowUpRight, CheckCircle2,
-  Menu, Mail, Navigation
+  Bot, Send, X, Menu, Mail, Navigation
 } from 'lucide-react';
 import './styles.css';
 import './gallery.css';
+import './chatbot.css';
 
 const PHONE = '094418 66777';
 const TEL = '+919441866777';
 const WHATSAPP = 'https://wa.me/919441866777';
 const ADDRESS = 'NH 16 Road, Near SBH Bank, Ravulapalem, Andhra Pradesh 533238';
+const DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`;
 
 const services = [
   { icon: Laptop, title: 'Laptops & Desktops', desc: 'Computer sales, upgrades, troubleshooting and dependable repair support.' },
@@ -66,6 +68,72 @@ const hours = [
 ];
 
 function App() {
+  const [chatOpen, setChatOpen] = React.useState(false);
+  const [chatInput, setChatInput] = React.useState('');
+  const [chatMessages, setChatMessages] = React.useState([
+    {
+      sender: 'bot',
+      text: 'Hi! I can help with our services, shop address, opening hours, and contact details.',
+    },
+  ]);
+  const chatEndRef = React.useRef(null);
+
+  React.useEffect(() => {
+    if (chatOpen) chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [chatOpen, chatMessages]);
+
+  function addChatMessage(message) {
+    const question = message.trim();
+    if (!question) return;
+
+    const normalized = question.toLowerCase();
+    let reply;
+
+    if (/address|location|direction|where/.test(normalized)) {
+      reply = {
+        text: `We’re at ${ADDRESS}.`,
+        link: DIRECTIONS_URL,
+        linkText: 'Open directions in Google Maps',
+      };
+    } else if (/hour|open|close|time|when/.test(normalized)) {
+      reply = {
+        text: hours.map(([day, time]) => `${day}: ${time}`).join('\n'),
+      };
+    } else if (/service|work|repair|product|computer|laptop|printer|toner|network|cctv|camera|software/.test(normalized)) {
+      reply = {
+        text: `We offer ${services.map(({ title }) => title).join(', ')}. Call or message us to check product availability.`,
+        link: WHATSAPP,
+        linkText: 'Ask us on WhatsApp',
+      };
+    } else if (/contact|phone|call|whatsapp|number/.test(normalized)) {
+      reply = {
+        text: `Call us at ${PHONE}, or send us a WhatsApp message.`,
+        link: WHATSAPP,
+        linkText: 'Chat on WhatsApp',
+      };
+    } else if (/^(hi|hello|hey)\b/.test(normalized)) {
+      reply = {
+        text: 'Hello! Choose a topic below, or ask me about our services, address, hours, or contact details.',
+      };
+    } else {
+      reply = {
+        text: 'I can help with our services, address and directions, opening hours, or contact details. Choose a topic below.',
+      };
+    }
+
+    setChatMessages((current) => [
+      ...current,
+      { sender: 'user', text: question },
+      { sender: 'bot', ...reply },
+    ]);
+    setChatInput('');
+  }
+
+  function handleChatSubmit(event) {
+    event.preventDefault();
+    addChatMessage(chatInput);
+  }
+
   return (
     <div>
       <header className="topbar">
@@ -141,7 +209,7 @@ function App() {
 
         <section className="section hours-section" id="hours">
           <div className="hours-card">
-            <div className="hours-intro"><div className="section-kicker">VISIT OUR SHOP</div><h2>We're here<br/><span>to help.</span></h2><p>Drop in during our business hours. For assistance, call or message us before your visit.</p><div className="address-line"><MapPin size={19}/><span>{ADDRESS}</span></div><a className="text-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`} target="_blank" rel="noreferrer">Get directions <ArrowUpRight size={16}/></a></div>
+            <div className="hours-intro"><div className="section-kicker">VISIT OUR SHOP</div><h2>We're here<br/><span>to help.</span></h2><p>Drop in during our business hours. For assistance, call or message us before your visit.</p><div className="address-line"><MapPin size={19}/><span>{ADDRESS}</span></div><a className="text-link" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">Get directions <ArrowUpRight size={16}/></a></div>
             <div className="hours-list"><div className="hours-title"><Clock size={20}/> <strong>Opening hours</strong></div>{hours.map(([day, time], i) => <div className="hour-row" key={day}><span>{day}</span><strong>{time}</strong></div>)}<div className="hours-foot"><CheckCircle2 size={16}/> Hours may vary on public holidays.</div></div>
           </div>
         </section>
@@ -152,6 +220,55 @@ function App() {
       </main>
 
       <footer id="more"><div className="footer-main"><a className="brand footer-brand" href="#home"><span className="brand-mark"><Monitor size={22}/></span><span>SAI SRI <b>COMPUTERS</b></span></a><p>Computers • Printers • Networking • CCTV<br/>Sales & Service Available</p><div className="footer-contact"><span><MapPin size={15}/> Ravulapalem, Andhra Pradesh</span><a href={`tel:${TEL}`}><Phone size={15}/> {PHONE}</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} SAI SRI COMPUTERS. All rights reserved.</span><span>Serving Ravulapalem since 2010</span></div></footer>
+      {chatOpen && (
+        <section className="chatbot-panel" id="chatbot-panel" aria-label="SAI SRI customer help">
+          <header className="chatbot-header">
+            <div className="chatbot-title">
+              <span className="chatbot-avatar"><Bot size={19} /></span>
+              <div><strong>SAI SRI Helper</strong><span>Ask about our shop</span></div>
+            </div>
+            <button className="chatbot-close" type="button" onClick={() => setChatOpen(false)} aria-label="Close chat">
+              <X size={20} />
+            </button>
+          </header>
+          <div className="chatbot-messages" role="log" aria-live="polite" aria-relevant="additions">
+            {chatMessages.map((message, index) => (
+              <div className={`chatbot-message chatbot-message-${message.sender}`} key={`${message.sender}-${index}`}>
+                <p>{message.text}</p>
+                {message.link && <a href={message.link} target="_blank" rel="noreferrer">{message.linkText}</a>}
+              </div>
+            ))}
+            <div ref={chatEndRef} />
+          </div>
+          <div className="chatbot-quick-replies" aria-label="Suggested questions">
+            {['Services', 'Address', 'Opening hours', 'Contact'].map((topic) => (
+              <button type="button" key={topic} onClick={() => addChatMessage(topic)}>{topic}</button>
+            ))}
+          </div>
+          <form className="chatbot-form" onSubmit={handleChatSubmit}>
+            <input
+              aria-label="Type your question"
+              placeholder="Type a question..."
+              value={chatInput}
+              onChange={(event) => setChatInput(event.target.value)}
+            />
+            <button type="submit" aria-label="Send message" disabled={!chatInput.trim()}>
+              <Send size={17} />
+            </button>
+          </form>
+        </section>
+      )}
+      <button
+        className="chatbot-toggle"
+        type="button"
+        aria-label={chatOpen ? 'Close customer chat' : 'Open customer chat'}
+        aria-expanded={chatOpen}
+        aria-controls="chatbot-panel"
+        onClick={() => setChatOpen((open) => !open)}
+      >
+        {chatOpen ? <X size={21} /> : <Bot size={21} />}
+        <span>{chatOpen ? 'Close' : 'Ask us'}</span>
+      </button>
       <a className="whatsapp-float" href={WHATSAPP} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><MessageCircle size={25}/></a>
     </div>
   );
