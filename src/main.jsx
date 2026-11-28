@@ -8,6 +8,7 @@ import {
 import './styles.css';
 import './gallery.css';
 import './chatbot.css';
+import chatbotMascot from './assets/chatbot-mascot.png';
 
 const PHONE = '094418 66777';
 const TEL = '+919441866777';
@@ -224,7 +225,7 @@ function App() {
         <section className="chatbot-panel" id="chatbot-panel" aria-label="SAI SRI customer help">
           <header className="chatbot-header">
             <div className="chatbot-title">
-              <span className="chatbot-avatar"><Bot size={19} /></span>
+              <span className="chatbot-avatar"><img src={chatbotMascot} alt="" /></span>
               <div><strong>SAI SRI Helper</strong><span>Ask about our shop</span></div>
             </div>
             <button className="chatbot-close" type="button" onClick={() => setChatOpen(false)} aria-label="Close chat">

@@ -66,8 +66,15 @@
   height: 36px;
   place-items: center;
   border-radius: 12px;
+  overflow: hidden;
   background: #ffffff20;
   color: #9bd4ff;
+}
+
+.chatbot-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .chatbot-title div {
