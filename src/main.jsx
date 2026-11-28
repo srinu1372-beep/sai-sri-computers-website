@@ -9,6 +9,7 @@ import './styles.css';
 import './gallery.css';
 import './chatbot.css';
 import chatbotMascot from './assets/chatbot-mascot.png';
+import AnalyticsExperience from './analytics/AnalyticsExperience.jsx';
 
 const PHONE = '094418 66777';
 const TEL = '+919441866777';
@@ -68,7 +69,7 @@ const hours = [
   ['Sunday', '9:00 AM – 5:00 PM'],
 ];
 
-function App() {
+function App({ onOpenPrivacySettings }) {
   const [chatOpen, setChatOpen] = React.useState(false);
   const [chatInput, setChatInput] = React.useState('');
   const [chatMessages, setChatMessages] = React.useState([
@@ -220,7 +221,7 @@ function App() {
         </section>
       </main>
 
-      <footer id="more"><div className="footer-main"><a className="brand footer-brand" href="#home"><span className="brand-mark"><Monitor size={22}/></span><span>SAI SRI <b>COMPUTERS</b></span></a><p>Computers • Printers • Networking • CCTV<br/>Sales & Service Available</p><div className="footer-contact"><span><MapPin size={15}/> Ravulapalem, Andhra Pradesh</span><a href={`tel:${TEL}`}><Phone size={15}/> {PHONE}</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} SAI SRI COMPUTERS. All rights reserved.</span><span>Serving Ravulapalem since 2010</span></div></footer>
+      <footer id="more"><div className="footer-main"><a className="brand footer-brand" href="#home"><span className="brand-mark"><Monitor size={22}/></span><span>SAI SRI <b>COMPUTERS</b></span></a><p>Computers • Printers • Networking • CCTV<br/>Sales & Service Available</p><div className="footer-contact"><span><MapPin size={15}/> Ravulapalem, Andhra Pradesh</span><a href={`tel:${TEL}`}><Phone size={15}/> {PHONE}</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} SAI SRI COMPUTERS. All rights reserved.</span><span>Serving Ravulapalem since 2010</span><div className="footer-privacy-links"><a href="#/admin/analytics">Admin analytics</a><button type="button" onClick={onOpenPrivacySettings}>Privacy settings</button></div></div></footer>
       {chatOpen && (
         <section className="chatbot-panel" id="chatbot-panel" aria-label="SAI SRI customer help">
           <header className="chatbot-header">
@@ -275,4 +276,10 @@ function App() {
   );
 }
 
-createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);
+createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <AnalyticsExperience>
+      {({ onOpenPrivacySettings }) => <App onOpenPrivacySettings={onOpenPrivacySettings} />}
+    </AnalyticsExperience>
+  </React.StrictMode>,
+);
