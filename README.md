@@ -11,6 +11,7 @@ A responsive, single-page business website for **SAI SRI COMPUTERS**, Ravulapale
 - Opening hours
 - Location and Google Maps directions
 - Contact links: phone and WhatsApp
+- Customer help chatbot for services, directions, opening hours, and contact details
 - Mobile responsive layout
 
 ## Business details used
@@ -70,5 +71,6 @@ Future pushes to `main` or `master` will publish updates automatically.
 
 - Phone and WhatsApp links are already connected.
 - The directions link opens Google Maps using the supplied address.
+- The chatbot uses built-in FAQ responses and does not send customer messages to an external AI service.
 - Opening hours are displayed as supplied. Confirm holiday hours separately.
 - No contact form backend is included; WhatsApp is provided as the direct enquiry channel.
