@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import {
   Monitor, Laptop, Printer, Network, Camera, Wrench, ShieldCheck,
   MapPin, Phone, Clock, MessageCircle, ArrowUpRight, CheckCircle2,
-  Bot, Send, X, Menu, Mail, Navigation, Sparkles
+  Bot, Send, X, Menu, Mail, Navigation, Sparkles, ChevronLeft, ChevronRight
 } from 'lucide-react';
 import './styles.css';
 import './gallery.css';
@@ -12,6 +12,7 @@ import chatbotMascot from './assets/chatbot-mascot.png';
 import AnalyticsExperience from './analytics/AnalyticsExperience.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 import './theme.css';
+import './carousel.css';
 
 const PHONE = '094418 66777';
 const TEL = '+919441866777';
@@ -84,6 +85,92 @@ const hours = [
   ['Saturday', '9:30 AM – 9:00 PM'],
   ['Sunday', '9:00 AM – 5:00 PM'],
 ];
+
+function CardCarousel({ children, className, label }) {
+  const trackRef = React.useRef(null);
+  const [canScrollPrevious, setCanScrollPrevious] = React.useState(false);
+  const [canScrollNext, setCanScrollNext] = React.useState(false);
+
+  const updateControls = React.useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const hasPrevious = track.scrollLeft > 1;
+    const hasNext = track.scrollLeft + track.clientWidth < track.scrollWidth - 1;
+    setCanScrollPrevious((current) => current === hasPrevious ? current : hasPrevious);
+    setCanScrollNext((current) => current === hasNext ? current : hasNext);
+  }, []);
+
+  React.useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return undefined;
+
+    updateControls();
+    track.addEventListener('scroll', updateControls, { passive: true });
+    window.addEventListener('resize', updateControls);
+    return () => {
+      track.removeEventListener('scroll', updateControls);
+      window.removeEventListener('resize', updateControls);
+    };
+  }, [updateControls, children]);
+
+  function slide(direction) {
+    const track = trackRef.current;
+    const firstCard = track?.firstElementChild;
+    if (!track || !firstCard) return;
+
+    const styles = window.getComputedStyle(track);
+    const gap = Number.parseFloat(styles.columnGap || styles.gap) || 0;
+    track.scrollBy({
+      left: direction * (firstCard.getBoundingClientRect().width + gap),
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+  }
+
+  function handleTrackKeyDown(event) {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      slide(-1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      slide(1);
+    }
+  }
+
+  return (
+    <div className="card-carousel">
+      <div className="card-carousel-controls">
+        <button
+          type="button"
+          aria-label={`Previous ${label} cards`}
+          onClick={() => slide(-1)}
+          disabled={!canScrollPrevious}
+        >
+          <ChevronLeft size={20} />
+        </button>
+        <button
+          type="button"
+          aria-label={`Next ${label} cards`}
+          onClick={() => slide(1)}
+          disabled={!canScrollNext}
+        >
+          <ChevronRight size={20} />
+        </button>
+      </div>
+      <div
+        className={`card-carousel-track ${className}`}
+        ref={trackRef}
+        role="region"
+        aria-label={`${label} cards`}
+        aria-roledescription="carousel"
+        tabIndex={0}
+        onKeyDown={handleTrackKeyDown}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
 
 function App({ onOpenPrivacySettings }) {
   const [chatOpen, setChatOpen] = React.useState(false);
@@ -209,7 +296,16 @@ function App({ onOpenPrivacySettings }) {
         <section className="section services-section" id="services">
           <div className="section-kicker">WHAT WE DO</div>
           <div className="section-heading"><h2>Solutions for work,<br/><span>home & business.</span></h2><p>Sales and service available across a range of computer and security needs.</p></div>
-          <div className="service-grid">{services.map(({icon: Icon, title, desc}) => <article className="service-card" key={title}><div className="service-icon"><Icon size={25}/></div><h3>{title}</h3><p>{desc}</p><a href={WHATSAPP} target="_blank" rel="noreferrer">Enquire now <ArrowUpRight size={15}/></a></article>)}</div>
+          <CardCarousel className="service-grid" label="Services">
+            {services.map(({icon: Icon, title, desc}) => (
+              <article className="service-card" key={title}>
+                <div className="service-icon"><Icon size={25}/></div>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+                <a href={WHATSAPP} target="_blank" rel="noreferrer">Enquire now <ArrowUpRight size={15}/></a>
+              </article>
+            ))}
+          </CardCarousel>
         </section>
 
         <section className="section gallery-section" id="gallery" aria-labelledby="gallery-title">
@@ -218,14 +314,14 @@ function App({ onOpenPrivacySettings }) {
             <h2 id="gallery-title">Technology for every need.</h2>
             <p>Explore computers, hardware and networking solutions. Images are illustrative.</p>
           </div>
-          <div className="gallery-grid">
+          <CardCarousel className="gallery-grid" label="Gallery">
             {galleryItems.map(({ title, alt, image }) => (
               <figure className="gallery-card" key={title}>
                 <img src={image} alt={alt} loading="lazy" decoding="async" />
                 <figcaption>{title}</figcaption>
               </figure>
             ))}
-          </div>
+          </CardCarousel>
         </section>
 
         <section className="section hours-section" id="hours">

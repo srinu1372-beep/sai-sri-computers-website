@@ -160,6 +160,18 @@ html[data-theme="dark"] .gallery-card {
   box-shadow: 0 10px 30px #0003;
 }
 
+html[data-theme="dark"] .card-carousel-controls button {
+  border-color: #33475e;
+  background: #17263a;
+  color: #b7dcff;
+  box-shadow: 0 4px 14px #0003;
+}
+
+html[data-theme="dark"] .card-carousel-controls button:hover:not(:disabled) {
+  background: #203650;
+  color: #fff;
+}
+
 html[data-theme="dark"] .hours-card {
   background: #111f31;
 }
