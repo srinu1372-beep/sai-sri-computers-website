@@ -152,7 +152,7 @@ function App({ onOpenPrivacySettings }) {
   }
 
   return (
-    <div>
+    <div className={chatOpen ? 'site-shell chat-open' : 'site-shell'}>
       <header className="topbar">
         <a className="brand" href="#home" aria-label="Sai Sri Computers home">
           <span className="brand-mark"><Monitor size={23} /></span>
@@ -275,17 +275,19 @@ function App({ onOpenPrivacySettings }) {
           </form>
         </section>
       )}
-      <button
-        className="chatbot-toggle"
-        type="button"
-        aria-label={chatOpen ? 'Close customer chat' : 'Open customer chat'}
-        aria-expanded={chatOpen}
-        aria-controls="chatbot-panel"
-        onClick={() => setChatOpen((open) => !open)}
-      >
-        {chatOpen ? <X size={21} /> : <Bot size={21} />}
-        <span>{chatOpen ? 'Close' : 'Ask us'}</span>
-      </button>
+      {!chatOpen && (
+        <button
+          className="chatbot-toggle"
+          type="button"
+          aria-label="Open customer chat"
+          aria-expanded={false}
+          aria-controls="chatbot-panel"
+          onClick={() => setChatOpen(true)}
+        >
+          <Bot size={21} />
+          <span>Ask us</span>
+        </button>
+      )}
       <a className="whatsapp-float" href={WHATSAPP} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><MessageCircle size={25}/></a>
     </div>
   );
