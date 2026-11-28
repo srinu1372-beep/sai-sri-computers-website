@@ -57,6 +57,21 @@ const galleryItems = [
     alt: 'Computer workstation with laptop',
     image: 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=960&q=80',
   },
+  {
+    title: 'CCTV security cameras',
+    alt: 'Outdoor security cameras mounted on a pole',
+    image: 'https://images.unsplash.com/photo-1589935447067-5531094415d1?auto=format&fit=crop&w=960&q=80',
+  },
+  {
+    title: 'CCTV camera system',
+    alt: 'Multiple surveillance cameras mounted high on a pole',
+    image: 'https://images.unsplash.com/photo-1618482914248-29272d021005?auto=format&fit=crop&w=960&q=80',
+  },
+  {
+    title: 'Dome security camera',
+    alt: 'Outdoor dome CCTV camera mounted on a building',
+    image: 'https://images.unsplash.com/photo-1528312635006-8ea0bc49ec63?auto=format&fit=crop&w=960&q=80',
+  },
 ];
 
 const hours = [
