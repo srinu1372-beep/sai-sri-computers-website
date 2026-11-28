@@ -7,7 +7,7 @@ A responsive, single-page business website for **SAI SRI COMPUTERS**, Ravulapale
 - Home / hero section
 - About the business
 - Products and services
-- Responsive gallery with illustrative Unsplash photos
+- Responsive gallery with illustrative Unsplash photos, including CCTV/security cameras
 - Opening hours
 - Location and Google Maps directions
 - Contact links: phone and WhatsApp
