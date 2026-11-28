@@ -4,6 +4,7 @@ import {
   RefreshCw, ShieldCheck, Smartphone, Tablet, Users, Eye
 } from 'lucide-react';
 import { isAnalyticsConfigured, supabase } from './supabase.js';
+import ThemeToggle from '../ThemeToggle.jsx';
 
 function formatNumber(value) {
   return new Intl.NumberFormat().format(value || 0);
@@ -171,6 +172,11 @@ export default function AnalyticsDashboard({ onBack }) {
   }, []);
 
   const isAdmin = user?.app_metadata?.analytics_role === 'admin';
+  const standaloneThemeToggle = (
+    <div className="analytics-theme-control">
+      <ThemeToggle />
+    </div>
+  );
 
   const loadDashboard = React.useCallback(async (quiet = false) => {
     if (!isAdmin) return;
@@ -231,13 +237,16 @@ export default function AnalyticsDashboard({ onBack }) {
     }
   }
 
-  if (!isAnalyticsConfigured) return <SetupNotice onBack={onBack} />;
+  if (!isAnalyticsConfigured) {
+    return <>{standaloneThemeToggle}<SetupNotice onBack={onBack} /></>;
+  }
   if (!authReady) {
-    return <main className="analytics-login-page"><p className="analytics-loading">Checking secure sign-in…</p></main>;
+    return <>{standaloneThemeToggle}<main className="analytics-login-page"><p className="analytics-loading">Checking secure sign-in…</p></main></>;
   }
   if (!user || !isAdmin) {
     return (
       <>
+        {standaloneThemeToggle}
         <LoginForm onLogin={login} error={error} busy={busy} />
         <button className="analytics-back-link" type="button" onClick={onBack}><ArrowLeft size={16} /> Back to website</button>
       </>
@@ -263,6 +272,7 @@ export default function AnalyticsDashboard({ onBack }) {
         <a className="analytics-brand" href="#home"><span><BarChart3 size={21} /></span> SAI SRI <b>ANALYTICS</b></a>
         <div className="analytics-topbar-actions">
           <span className="analytics-admin-email">{user.email}</span>
+          <ThemeToggle />
           <button type="button" className="analytics-icon-button" onClick={() => loadDashboard()} disabled={refreshing} aria-label="Refresh dashboard" title="Refresh dashboard">
             <RefreshCw size={17} className={refreshing ? 'analytics-spinning' : ''} />
           </button>
