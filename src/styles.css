@@ -17,3 +17,12 @@
   .mobile-menu-toggle:hover{border-color:#b7d5ee;background:#f1f7fc;color:#0b5eaa}
 }
 @media(max-width:480px){.topbar .brand-logo{width:104px;height:30px}.topbar nav.mobile-nav-open{left:3%;right:3%}}
+
+.brand{gap:9px}
+.brand .brand-logo{display:none}
+.brand{gap:9px}
+.brand .brand-logo{display:none}
+.brand::before{content:"S";display:grid;place-items:center;box-sizing:border-box;width:42px;height:42px;flex:0 0 42px;border:1px solid #cde2f6;border-bottom:3px solid #f39a35;border-radius:12px;background:#e9f3ff;color:#1264b1;font-family:Manrope,sans-serif;font-size:22px;font-weight:800}
+.brand::after{content:"SAI SRI\A COMPUTERS";display:block;white-space:pre;line-height:1.2;font-family:Manrope,sans-serif;font-size:12px;font-weight:800;letter-spacing:.08em;color:currentColor}
+@media(max-width:480px){.brand::before{width:36px;height:36px;flex-basis:36px;font-size:18px}.brand::after{font-size:10px;letter-spacing:.05em}}
+@media(max-width:360px){.brand::before{width:30px;height:30px;flex-basis:30px;font-size:16px}.brand::after{font-size:9px}}
