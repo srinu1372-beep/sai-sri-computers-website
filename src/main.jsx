@@ -6,6 +6,7 @@ import {
   Menu, Mail, Navigation
 } from 'lucide-react';
 import './styles.css';
+import './gallery.css';
 
 const PHONE = '094418 66777';
 const TEL = '+919441866777';
@@ -19,6 +20,39 @@ const services = [
   { icon: Camera, title: 'CCTV Cameras', desc: 'Security camera supply, installation and service for homes and businesses.' },
   { icon: Monitor, title: 'Computer Accessories', desc: 'Useful accessories and essentials for your computer setup.' },
   { icon: Wrench, title: 'Software & Service', desc: 'Software support, maintenance and computer service assistance.' },
+];
+
+const galleryItems = [
+  {
+    title: 'Laptops & computers',
+    alt: 'Laptop computer on a desk',
+    image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=960&q=80',
+  },
+  {
+    title: 'Computer hardware',
+    alt: 'Close-up of computer components',
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=960&q=80',
+  },
+  {
+    title: 'Technology workspace',
+    alt: 'Laptop and workspace setup',
+    image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=960&q=80',
+  },
+  {
+    title: 'PC components',
+    alt: 'Desktop computer hardware',
+    image: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=960&q=80',
+  },
+  {
+    title: 'Networking equipment',
+    alt: 'Server and networking equipment',
+    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=960&q=80',
+  },
+  {
+    title: 'Computer setup',
+    alt: 'Computer workstation with laptop',
+    image: 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=960&q=80',
+  },
 ];
 
 const hours = [
@@ -40,8 +74,9 @@ function App() {
           <span>SAI SRI <b>COMPUTERS</b></span>
         </a>
         <nav>
-          <a href="#about">About</a><a href="#services">Services</a><a href="#hours">Hours</a><a href="#contact">Contact</a>
+          <a href="#about">About</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#hours">Hours</a><a href="#contact">Contact</a>
         </nav>
+        <a className="mobile-gallery-link" href="#gallery">Gallery</a>
         <a className="nav-call" href={`tel:${TEL}`}><Phone size={16}/> Call now</a>
       </header>
 
@@ -86,6 +121,22 @@ function App() {
           <div className="section-kicker">WHAT WE DO</div>
           <div className="section-heading"><h2>Solutions for work,<br/><span>home & business.</span></h2><p>Sales and service available across a range of computer and security needs.</p></div>
           <div className="service-grid">{services.map(({icon: Icon, title, desc}) => <article className="service-card" key={title}><div className="service-icon"><Icon size={25}/></div><h3>{title}</h3><p>{desc}</p><a href={WHATSAPP} target="_blank" rel="noreferrer">Enquire now <ArrowUpRight size={15}/></a></article>)}</div>
+        </section>
+
+        <section className="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+          <div className="section-kicker">OUR GALLERY</div>
+          <div className="section-heading">
+            <h2 id="gallery-title">Technology for every need.</h2>
+            <p>Explore computers, hardware and networking solutions. Images are illustrative.</p>
+          </div>
+          <div className="gallery-grid">
+            {galleryItems.map(({ title, alt, image }) => (
+              <figure className="gallery-card" key={title}>
+                <img src={image} alt={alt} loading="lazy" decoding="async" />
+                <figcaption>{title}</figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
 
         <section className="section hours-section" id="hours">
