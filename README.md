@@ -12,6 +12,7 @@ A responsive, single-page business website for **SAI SRI COMPUTERS**, Ravulapale
 - Location and Google Maps directions
 - Contact links: phone and WhatsApp
 - Customer help chatbot for services, directions, opening hours, and contact details
+- Chatbot header uses the shared mascot image
 - Mobile responsive layout
 
 ## Business details used
