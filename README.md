@@ -16,6 +16,7 @@ A responsive, single-page business website for **SAI SRI COMPUTERS**, Ravulapale
 - Chatbot header uses the shared mascot image
 - Light/dark theme switch with the preference saved in the browser
 - Optional-consent visitor analytics with a protected admin dashboard
+- Collapsible mobile navigation menu with keyboard-accessible controls
 - Mobile responsive layout
 
 ## Business details used
@@ -105,6 +106,7 @@ The analytics dashboard uses Supabase Auth and PostgreSQL. Tracking is disabled 
 ## Customization
 
 - Edit business text and services in `src/main.jsx`.
+- Replace `src/assets/sai-sri-computers-brand.jpg` to use a different brand logo.
 - Change colors, spacing and responsive styling in `src/styles.css`.
 - Customize dark theme colors in `src/theme.css`.
 - Replace the CSS-built hero illustration or the image URLs in `galleryItems` in `src/main.jsx` with your own shop/product photos.
