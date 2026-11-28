@@ -91,13 +91,38 @@ html[data-theme="dark"] .brand-mark {
   color: #79bfff;
 }
 
-html[data-theme="dark"] .topbar nav,
-html[data-theme="dark"] .mobile-gallery-link {
+html[data-theme="dark"] .topbar nav {
   color: #b6c4d5;
 }
 
 html[data-theme="dark"] .topbar nav a:hover {
   color: #79bfff;
+}
+
+html[data-theme="dark"] .topbar nav.mobile-nav-open {
+  border-color: #33475e;
+  background: #101d2e;
+  box-shadow: 0 12px 30px #0005;
+}
+
+html[data-theme="dark"] .topbar nav.mobile-nav-open a {
+  border-color: #26364a;
+}
+
+html[data-theme="dark"] .topbar nav.mobile-nav-open a:hover {
+  background: #17263a;
+}
+
+html[data-theme="dark"] .mobile-menu-toggle {
+  border-color: #33475e;
+  background: #17263a;
+  color: #d7e5f4;
+}
+
+html[data-theme="dark"] .mobile-menu-toggle:hover {
+  border-color: #527ba1;
+  background: #203650;
+  color: #fff;
 }
 
 html[data-theme="dark"] .theme-toggle {

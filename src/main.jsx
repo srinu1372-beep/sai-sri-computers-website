@@ -174,6 +174,7 @@ function CardCarousel({ children, className, label }) {
 
 function App({ onOpenPrivacySettings }) {
   const [chatOpen, setChatOpen] = React.useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [chatInput, setChatInput] = React.useState('');
   const [chatMessages, setChatMessages] = React.useState([
     {
@@ -181,7 +182,37 @@ function App({ onOpenPrivacySettings }) {
       text: 'Hi! I can help with our services, shop address, opening hours, and contact details.',
     },
   ]);
+  const headerRef = React.useRef(null);
   const chatEndRef = React.useRef(null);
+
+  React.useEffect(() => {
+    const desktopQuery = window.matchMedia('(min-width: 801px)');
+    const closeMenuOnDesktop = (event) => {
+      if (event.matches) setMobileMenuOpen(false);
+    };
+
+    desktopQuery.addEventListener('change', closeMenuOnDesktop);
+    return () => desktopQuery.removeEventListener('change', closeMenuOnDesktop);
+  }, []);
+
+  React.useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+
+    function closeMenuOnEscape(event) {
+      if (event.key === 'Escape') setMobileMenuOpen(false);
+    }
+
+    function closeMenuOnOutsideClick(event) {
+      if (!headerRef.current?.contains(event.target)) setMobileMenuOpen(false);
+    }
+
+    window.addEventListener('keydown', closeMenuOnEscape);
+    document.addEventListener('pointerdown', closeMenuOnOutsideClick);
+    return () => {
+      window.removeEventListener('keydown', closeMenuOnEscape);
+      document.removeEventListener('pointerdown', closeMenuOnOutsideClick);
+    };
+  }, [mobileMenuOpen]);
 
   React.useEffect(() => {
     if (chatOpen) chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -241,17 +272,34 @@ function App({ onOpenPrivacySettings }) {
 
   return (
     <div className={chatOpen ? 'site-shell chat-open' : 'site-shell'}>
-      <header className="topbar">
+      <header className="topbar" ref={headerRef}>
         <a className="brand" href="#home" aria-label="Sai Sri Computers home">
           <span className="brand-mark"><Monitor size={23} /></span>
           <span>SAI SRI <b>COMPUTERS</b></span>
         </a>
-        <nav>
-          <a href="#about">About</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#hours">Hours</a><a href="#contact">Contact</a>
+        <nav
+          id="primary-navigation"
+          aria-label="Main navigation"
+          className={mobileMenuOpen ? 'mobile-nav-open' : ''}
+        >
+          <a href="#about" onClick={() => setMobileMenuOpen(false)}>About</a>
+          <a href="#services" onClick={() => setMobileMenuOpen(false)}>Services</a>
+          <a href="#gallery" onClick={() => setMobileMenuOpen(false)}>Gallery</a>
+          <a href="#hours" onClick={() => setMobileMenuOpen(false)}>Hours</a>
+          <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
         </nav>
-        <a className="mobile-gallery-link" href="#gallery">Gallery</a>
         <div className="topbar-actions">
           <ThemeToggle />
+          <button
+            className="mobile-menu-toggle"
+            type="button"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="primary-navigation"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+          >
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
           <a className="nav-call" href={`tel:${TEL}`}><Phone size={16}/> Call now</a>
         </div>
       </header>
