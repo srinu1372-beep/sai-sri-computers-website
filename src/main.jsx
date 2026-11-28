@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import {
   Monitor, Laptop, Printer, Network, Camera, Wrench, ShieldCheck,
   MapPin, Phone, Clock, MessageCircle, ArrowUpRight, CheckCircle2,
-  Bot, Send, X, Menu, Mail, Navigation
+  Bot, Send, X, Menu, Mail, Navigation, Sparkles
 } from 'lucide-react';
 import './styles.css';
 import './gallery.css';
@@ -284,7 +284,10 @@ function App({ onOpenPrivacySettings }) {
           aria-controls="chatbot-panel"
           onClick={() => setChatOpen(true)}
         >
-          <Bot size={21} />
+          <span className="chatbot-toggle-icon" aria-hidden="true">
+            <Bot size={21} strokeWidth={2.2} />
+            <Sparkles className="chatbot-toggle-sparkle" size={13} />
+          </span>
           <span>Ask us</span>
         </button>
       )}
