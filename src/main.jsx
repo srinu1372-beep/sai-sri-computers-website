@@ -10,13 +10,14 @@ import './gallery.css';
 import './chatbot.css';
 import chatbotMascot from './assets/chatbot-mascot.png';
 import AnalyticsExperience from './analytics/AnalyticsExperience.jsx';
+import ThemeToggle from './ThemeToggle.jsx';
+import './theme.css';
 
 const PHONE = '094418 66777';
 const TEL = '+919441866777';
 const WHATSAPP = 'https://wa.me/919441866777';
 const ADDRESS = 'NH 16 Road, Near SBH Bank, Ravulapalem, Andhra Pradesh 533238';
 const DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`;
-
 const services = [
   { icon: Laptop, title: 'Laptops & Desktops', desc: 'Computer sales, upgrades, troubleshooting and dependable repair support.' },
   { icon: Printer, title: 'Printers & Toners', desc: 'Printer sales and service, toner supplies and printing solutions.' },
@@ -162,7 +163,10 @@ function App({ onOpenPrivacySettings }) {
           <a href="#about">About</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#hours">Hours</a><a href="#contact">Contact</a>
         </nav>
         <a className="mobile-gallery-link" href="#gallery">Gallery</a>
-        <a className="nav-call" href={`tel:${TEL}`}><Phone size={16}/> Call now</a>
+        <div className="topbar-actions">
+          <ThemeToggle />
+          <a className="nav-call" href={`tel:${TEL}`}><Phone size={16}/> Call now</a>
+        </div>
       </header>
 
       <main>
