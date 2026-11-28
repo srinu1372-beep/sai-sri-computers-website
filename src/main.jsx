@@ -9,6 +9,7 @@ import './styles.css';
 import './gallery.css';
 import './chatbot.css';
 import chatbotMascot from './assets/chatbot-mascot.png';
+import brandLogo from './assets/sai-sri-computers-brand.jpg';
 import AnalyticsExperience from './analytics/AnalyticsExperience.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 import './theme.css';
@@ -274,8 +275,7 @@ function App({ onOpenPrivacySettings }) {
     <div className={chatOpen ? 'site-shell chat-open' : 'site-shell'}>
       <header className="topbar" ref={headerRef}>
         <a className="brand" href="#home" aria-label="Sai Sri Computers home">
-          <span className="brand-mark"><Monitor size={23} /></span>
-          <span>SAI SRI <b>COMPUTERS</b></span>
+          <img className="brand-logo" src={brandLogo} alt="" />
         </a>
         <nav
           id="primary-navigation"
@@ -384,7 +384,7 @@ function App({ onOpenPrivacySettings }) {
         </section>
       </main>
 
-      <footer id="more"><div className="footer-main"><a className="brand footer-brand" href="#home"><span className="brand-mark"><Monitor size={22}/></span><span>SAI SRI <b>COMPUTERS</b></span></a><p>Computers • Printers • Networking • CCTV<br/>Sales & Service Available</p><div className="footer-contact"><span><MapPin size={15}/> Ravulapalem, Andhra Pradesh</span><a href={`tel:${TEL}`}><Phone size={15}/> {PHONE}</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} SAI SRI COMPUTERS. All rights reserved.</span><span>Serving Ravulapalem since 2010</span><div className="footer-privacy-links"><a href="#/admin/analytics">Admin analytics</a><button type="button" onClick={onOpenPrivacySettings}>Privacy settings</button></div></div></footer>
+      <footer id="more"><div className="footer-main"><a className="brand footer-brand" href="#home" aria-label="SAI SRI COMPUTERS home"><img className="brand-logo" src={brandLogo} alt="" /></a><p>Computers • Printers • Networking • CCTV<br/>Sales & Service Available</p><div className="footer-contact"><span><MapPin size={15}/> Ravulapalem, Andhra Pradesh</span><a href={`tel:${TEL}`}><Phone size={15}/> {PHONE}</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} SAI SRI COMPUTERS. All rights reserved.</span><span>Serving Ravulapalem since 2010</span><div className="footer-privacy-links"><a href="#/admin/analytics">Admin analytics</a><button type="button" onClick={onOpenPrivacySettings}>Privacy settings</button></div></div></footer>
       {chatOpen && (
         <section className="chatbot-panel" id="chatbot-panel" aria-label="SAI SRI customer help">
           <header className="chatbot-header">

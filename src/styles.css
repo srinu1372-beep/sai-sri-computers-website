@@ -3,9 +3,12 @@
 @media(max-width:800px){.topbar{padding:0 5%;height:68px}.topbar nav{display:none}.hero{grid-template-columns:1fr;padding:65px 7% 35px}.hero-art{height:330px;margin-top:15px}.hero h1{font-size:49px}.trust-strip{gap:25px;justify-content:space-between}.trust-strip strong{font-size:12px}.trust-strip span{font-size:10px}.section{padding:72px 7%}.about-grid{grid-template-columns:1fr;gap:10px}.section-heading{display:block}.section-heading p{margin-top:0}.service-grid{grid-template-columns:repeat(2,1fr)}.hours-card{grid-template-columns:1fr;gap:35px;padding:35px 7%}.contact-inner{align-items:flex-start;flex-direction:column}.footer-main{align-items:flex-start;flex-direction:column}.footer-bottom{gap:12px;flex-direction:column}}
 @media(max-width:480px){.nav-call{padding:10px 12px;font-size:11px}.brand{font-size:12px}.brand-mark{width:34px;height:34px}.hero h1{font-size:42px}.hero-copy{font-size:14px}.hero-art{transform:scale(.88);margin-left:-15px;margin-right:-15px}.trust-strip{gap:14px;padding:22px 5%}.trust-strip strong{font-size:10px}.trust-strip span{font-size:9px}.service-grid{grid-template-columns:1fr}.service-card{min-height:0}.section h2{font-size:37px}.hours-list{padding:22px 18px}.hour-row{font-size:11px}.hour-row strong{font-size:10px}.footer-bottom{font-size:9px}}
 
+.brand{gap:0}
+.brand-logo{display:block;width:160px;height:46px;border-radius:6px;object-fit:contain}
 .mobile-menu-toggle{display:none}
 .mobile-menu-toggle:focus-visible{outline:3px solid #65baff;outline-offset:3px}
 @media(max-width:800px){
+  .topbar .brand-logo{width:142px;height:41px}
   .topbar nav.mobile-nav-open{position:absolute;top:100%;left:5%;right:5%;z-index:11;display:flex;flex-direction:column;gap:0;padding:8px 14px;border:1px solid #e2eaf2;border-radius:12px;background:#fff;box-shadow:0 12px 30px #19395b20}
   .topbar nav.mobile-nav-open a{display:flex;min-height:46px;align-items:center;padding:0 5px;border-bottom:1px solid #edf1f6}
   .topbar nav.mobile-nav-open a:last-child{border-bottom:0}
@@ -13,4 +16,4 @@
   .mobile-menu-toggle{display:inline-flex;width:40px;height:40px;flex-shrink:0;align-items:center;justify-content:center;border:1px solid #dfe7ef;border-radius:9px;background:#fff;color:#526176;cursor:pointer}
   .mobile-menu-toggle:hover{border-color:#b7d5ee;background:#f1f7fc;color:#0b5eaa}
 }
-@media(max-width:480px){.topbar nav.mobile-nav-open{left:3%;right:3%}}
+@media(max-width:480px){.topbar .brand-logo{width:104px;height:30px}.topbar nav.mobile-nav-open{left:3%;right:3%}}
