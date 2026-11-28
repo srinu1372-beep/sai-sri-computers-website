@@ -7,6 +7,7 @@ A responsive, single-page business website for **SAI SRI COMPUTERS**, Ravulapale
 - Home / hero section
 - About the business
 - Products and services
+- Responsive gallery with illustrative Unsplash photos
 - Opening hours
 - Location and Google Maps directions
 - Contact links: phone and WhatsApp
@@ -62,7 +63,7 @@ Future pushes to `main` or `master` will publish updates automatically.
 
 - Edit business text and services in `src/main.jsx`.
 - Change colors, spacing and responsive styling in `src/styles.css`.
-- Replace the CSS-built hero illustration with your own shop/product images if desired.
+- Replace the CSS-built hero illustration or the image URLs in `galleryItems` in `src/main.jsx` with your own shop/product photos.
 - Update the phone, WhatsApp URL or address constants near the top of `src/main.jsx` if the business details change.
 
 ## Notes
